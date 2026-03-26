@@ -1,0 +1,2374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EEENIX'26 — National Symposium | GCE Srirangam EEE</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #03080f;
+      --bg2: #060e1a;
+      --bg3: #081526;
+      --bg4: #0b1c32;
+      --ice: #eef4ff;
+      --plat: #b8cce0;
+      --muted: #4a6a8a;
+      --teal: #00d4aa;
+      --teal2: #00a880;
+      --teal3: rgba(0, 212, 170, 0.12);
+      --amber: #e8a030;
+      --amber2: #f0b840;
+      --amber3: rgba(232, 160, 48, 0.12);
+      --fire: #ff5a1a;
+      --border: rgba(0, 212, 170, 0.13);
+      --border2: rgba(232, 160, 48, 0.18);
+      --glow-t: 0 0 32px rgba(0, 212, 170, 0.3);
+      --glow-a: 0 0 32px rgba(232, 160, 48, 0.25);
+    }
+
+    ::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--plat);
+      font-family: 'Syne', sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 20% 15%, rgba(0, 180, 140, 0.07) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 45% at 80% 75%, rgba(232, 160, 48, 0.06) 0%, transparent 50%),
+        radial-gradient(ellipse 35% 55% at 50% 95%, rgba(0, 80, 140, 0.08) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ═══ NAV ═══ */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 52px;
+      height: 68px;
+      background: rgba(3, 8, 15, 0.88);
+      backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ice);
+      letter-spacing: 3px;
+    }
+
+    .nav-logo span {
+      color: var(--teal);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+    }
+
+    .nav-links a {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--teal);
+    }
+
+    .nav-reg {
+      padding: 9px 24px;
+      border: 1px solid var(--teal);
+      color: var(--teal);
+      font-family: 'Syne', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.25s;
+    }
+
+    .nav-reg:hover {
+      background: var(--teal);
+      color: var(--bg);
+    }
+
+    .ham {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .ham span {
+      width: 24px;
+      height: 2px;
+      background: var(--plat);
+      transition: all 0.3s;
+    }
+
+    .mob-menu {
+      display: none;
+      position: fixed;
+      top: 68px;
+      left: 0;
+      right: 0;
+      background: rgba(3, 8, 15, 0.97);
+      backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--border);
+      z-index: 199;
+      padding: 24px 28px;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .mob-menu a {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .mob-menu.open {
+      display: flex;
+    }
+
+    /* ═══ HERO ═══ */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      overflow: hidden;
+      padding-top: 68px;
+    }
+
+    .hero-main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    .h-grid {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(0, 212, 170, 0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 212, 170, 0.025) 1px, transparent 1px);
+      background-size: 72px 72px;
+      pointer-events: none;
+    }
+
+    .h-grid::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 55% 65% at 50% 50%, transparent 35%, var(--bg) 100%);
+    }
+
+    /* Phoenix SVG */
+    .phoenix-bg {
+      position: absolute;
+      right: -4%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 55%;
+      max-width: 700px;
+      opacity: 0.055;
+      pointer-events: none;
+      z-index: 1;
+      filter: blur(1px);
+      animation: phoenixFlicker 6s ease-in-out infinite;
+    }
+
+    @keyframes phoenixFlicker {
+
+      0%,
+      100% {
+        opacity: 0.055;
+      }
+
+      50% {
+        opacity: 0.085;
+      }
+    }
+
+    .diag {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .diag::before {
+      content: '';
+      position: absolute;
+      top: -20%;
+      left: -5%;
+      width: 1px;
+      height: 140%;
+      background: linear-gradient(to bottom, transparent, rgba(0, 212, 170, 0.12), rgba(232, 160, 48, 0.08), transparent);
+      transform: rotate(12deg);
+    }
+
+    .diag::after {
+      content: '';
+      position: absolute;
+      top: -20%;
+      left: 10%;
+      width: 1px;
+      height: 140%;
+      background: linear-gradient(to bottom, transparent, rgba(0, 212, 170, 0.05), transparent);
+      transform: rotate(12deg);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 3;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 52px;
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      align-items: center;
+      gap: 48px;
+      width: 100%;
+    }
+
+    .hero-left {
+      animation: fadeUp 0.9s ease both;
+    }
+
+    .h-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .h-eyebrow-bar {
+      width: 28px;
+      height: 1px;
+      background: var(--teal);
+    }
+
+    .h-eyebrow-txt {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.3rem;
+      letter-spacing: 5px;
+      color: var(--teal);
+      text-transform: uppercase;
+    }
+
+    .title-wrap {
+      position: relative;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .h-main-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(3.8rem, 11vw, 9.5rem);
+      font-weight: 900;
+      line-height: 0.88;
+      color: var(--ice);
+      letter-spacing: 2px;
+      cursor: default;
+      user-select: none;
+      display: block;
+      position: relative;
+    }
+
+    .h-main-title .e-glow {
+      color: var(--teal);
+      text-shadow: 0 0 40px rgba(0, 212, 170, 0.5);
+    }
+
+    .h-version {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.9rem, 2.5vw, 1.6rem);
+      color: var(--teal);
+      letter-spacing: 6px;
+      margin-top: 8px;
+      display: block;
+    }
+
+    .h-subtitle {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(0.72rem, 1.4vw, 0.88rem);
+      font-weight: 700;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 18px;
+    }
+
+    .h-tagline {
+      font-family: 'Cinzel', serif;
+      font-style: italic;
+      font-size: clamp(0.9rem, 1.8vw, 1.2rem);
+      color: var(--amber2);
+      margin-top: 10px;
+      line-height: 1.5;
+      font-weight: 400;
+    }
+
+    .h-divider {
+      width: 72px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--teal), var(--amber));
+      margin: 28px 0;
+    }
+
+    .h-meta {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .m-lbl {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 3px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .m-val {
+      font-size: 0.97rem;
+      font-weight: 700;
+      color: var(--ice);
+    }
+
+    .h-btns {
+      display: flex;
+      gap: 14px;
+      margin-top: 34px;
+      flex-wrap: wrap;
+    }
+
+    .btn-fill {
+      padding: 14px 36px;
+      background: var(--teal);
+      color: var(--bg);
+      font-family: 'Syne', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.22s;
+      display: inline-block;
+    }
+
+    .btn-fill:hover {
+      background: #00f0c8;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(0, 212, 170, 0.35);
+    }
+
+    .btn-outline {
+      padding: 14px 36px;
+      background: transparent;
+      color: var(--amber2);
+      font-family: 'Syne', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      border: 1px solid var(--amber);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.22s;
+      display: inline-block;
+    }
+
+    .btn-outline:hover {
+      background: var(--amber3);
+      transform: translateY(-2px);
+    }
+
+    /* STAT TOWER */
+    .hero-right {
+      animation: fadeUp 0.9s 0.18s ease both;
+    }
+
+    .stat-tower {
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .s-blk {
+      padding: 26px 32px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      transition: background 0.2s;
+    }
+
+    .s-blk:last-child {
+      border-bottom: none;
+    }
+
+    .s-blk::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--teal);
+      transform: scaleY(0);
+      transition: transform 0.3s;
+      transform-origin: bottom;
+    }
+
+    .s-blk:hover {
+      background: var(--bg3);
+    }
+
+    .s-blk:hover::before {
+      transform: scaleY(1);
+    }
+
+    .s-n {
+      font-family: 'Cinzel', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--teal);
+      line-height: 1;
+      display: block;
+    }
+
+    .s-l {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 3px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* ═══ COUNTDOWN ═══ */
+    .cd-strip {
+      position: relative;
+      z-index: 2;
+      background: var(--bg3);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 48px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .cd-lbl {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 4px;
+      color: var(--muted);
+      margin-right: 32px;
+      text-transform: uppercase;
+    }
+
+    .cd-u {
+      text-align: center;
+      min-width: 66px;
+    }
+
+    .cd-n {
+      font-family: 'Cinzel', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--ice);
+      line-height: 1;
+      display: block;
+    }
+
+    .cd-l2 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.52rem;
+      letter-spacing: 3px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .cd-sep {
+      font-family: 'Cinzel', serif;
+      font-size: 2.4rem;
+      color: var(--muted);
+      margin: 0 4px;
+      margin-bottom: 16px;
+      align-self: flex-end;
+    }
+
+    /* ═══ SECTIONS ═══ */
+    section {
+      position: relative;
+      z-index: 1;
+    }
+
+    .si {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 96px 52px;
+    }
+
+    .s-lbl {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.63rem;
+      letter-spacing: 5px;
+      color: var(--teal);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .s-lbl::before {
+      content: '';
+      width: 18px;
+      height: 1px;
+      background: var(--teal);
+    }
+
+    .s-ttl {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      color: var(--ice);
+      margin-bottom: 56px;
+      line-height: 1.15;
+      font-weight: 700;
+    }
+
+    /* ═══ ABOUT ═══ */
+    #about {
+      background: var(--bg);
+    }
+
+    .ab-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .ab-body p {
+      font-size: 1.02rem;
+      line-height: 1.95;
+      color: var(--plat);
+      margin-bottom: 18px;
+    }
+
+    .ab-body p em {
+      color: var(--amber2);
+      font-style: italic;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 26px;
+    }
+
+    .pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 2px;
+      padding: 7px 15px;
+      border: 1px solid var(--border);
+      color: var(--teal);
+      text-transform: uppercase;
+      transition: background 0.2s;
+    }
+
+    .pill:hover {
+      background: var(--teal3);
+    }
+
+    .ab-card {
+      background: var(--bg3);
+      border: 1px solid var(--border2);
+      padding: 36px;
+    }
+
+    .ab-card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--amber2);
+      margin-bottom: 20px;
+    }
+
+    .ab-card ul {
+      list-style: none;
+    }
+
+    .ab-card li {
+      font-size: 0.95rem;
+      color: var(--plat);
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      line-height: 1.5;
+    }
+
+    .ab-card li::before {
+      content: '→';
+      color: var(--teal);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .ab-card li:last-child {
+      border-bottom: none;
+    }
+
+    /* ═══ SCHEDULE ═══ */
+    #schedule {
+      background: var(--bg2);
+    }
+
+    .timeline {
+      position: relative;
+    }
+
+    .tl-item {
+      display: grid;
+      grid-template-columns: 128px 1px 1fr;
+      gap: 0 28px;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.5s, transform 0.5s;
+    }
+
+    .tl-item.vis {
+      opacity: 1;
+      transform: none;
+    }
+
+    .tl-time {
+      text-align: right;
+      padding: 28px 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--teal);
+      font-weight: 500;
+    }
+
+    .tl-line {
+      background: linear-gradient(to bottom, var(--teal), rgba(0, 212, 170, 0.04));
+      position: relative;
+    }
+
+    .tl-dot {
+      width: 10px;
+      height: 10px;
+      background: var(--teal);
+      border-radius: 50%;
+      position: absolute;
+      top: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 12px var(--teal);
+    }
+
+    .tl-body {
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .tl-ev {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--ice);
+      margin-bottom: 6px;
+    }
+
+    .tl-sub {
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 8px;
+    }
+
+    .tl-tag {
+      display: inline-flex;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 2px;
+      padding: 3px 10px;
+      border: 1px solid;
+      text-transform: uppercase;
+    }
+
+    .t-tech {
+      color: var(--teal);
+      border-color: rgba(0, 212, 170, 0.3);
+    }
+
+    .t-non {
+      color: #a78bfa;
+      border-color: rgba(167, 139, 250, 0.3);
+    }
+
+    .t-key {
+      color: var(--amber2);
+      border-color: rgba(232, 160, 48, 0.3);
+    }
+
+    .t-gen {
+      color: #6ee7b7;
+      border-color: rgba(110, 231, 183, 0.3);
+    }
+
+    .t-fun {
+      color: #f472b6;
+      border-color: rgba(244, 114, 182, 0.3);
+    }
+
+    /* ═══ SPEAKERS ═══ */
+    #speakers {
+      background: var(--bg);
+    }
+
+    .spk-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2px;
+    }
+
+    .spk-card {
+      background: var(--bg3);
+      padding: 34px 28px;
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .spk-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--teal), var(--amber));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s;
+    }
+
+    .spk-card:hover {
+      border-color: rgba(0, 212, 170, 0.3);
+      transform: translateY(-4px);
+    }
+
+    .spk-card:hover::after {
+      transform: scaleX(1);
+    }
+
+    .spk-av {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      margin-bottom: 18px;
+    }
+
+    .spk-name {
+      font-family: 'Cinzel', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--ice);
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+
+    .spk-role {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 3px;
+      color: var(--teal);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .spk-org {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .spk-topic {
+      font-size: 0.86rem;
+      color: var(--plat);
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-style: italic;
+      line-height: 1.55;
+    }
+
+    .isro-tag {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.56rem;
+      letter-spacing: 2px;
+      padding: 4px 10px;
+      background: rgba(0, 212, 170, 0.06);
+      border: 1px solid rgba(0, 212, 170, 0.28);
+      color: var(--teal);
+      text-transform: uppercase;
+      margin-top: 8px;
+    }
+
+    /* ═══ EVENTS ═══ */
+    #events {
+      background: var(--bg2);
+    }
+
+    .ev-section-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--amber2);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      margin-top: 40px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .ev-section-title::before {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, var(--border2), transparent);
+    }
+
+    .ev-section-title:first-of-type {
+      margin-top: 0;
+    }
+
+    .ev-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      margin-bottom: 2px;
+    }
+
+    .ev-card {
+      background: var(--bg2);
+      padding: 30px 26px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.2s;
+    }
+
+    .ev-card:hover {
+      background: var(--bg3);
+    }
+
+    .ev-num {
+      font-family: 'Cinzel', serif;
+      font-size: 3.8rem;
+      color: rgba(0, 212, 170, 0.05);
+      line-height: 1;
+      position: absolute;
+      top: 6px;
+      right: 14px;
+      user-select: none;
+      font-weight: 900;
+    }
+
+    .ev-cat {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 11px;
+    }
+
+    .ev-cat.tech {
+      color: var(--teal);
+    }
+
+    .ev-cat.non {
+      color: #a78bfa;
+    }
+
+    .ev-cat.fun {
+      color: #f472b6;
+    }
+
+    .ev-name {
+      font-family: 'Cinzel', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ice);
+      margin-bottom: 10px;
+    }
+
+    .ev-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+
+    .ev-meta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .ev-meta span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.63rem;
+      color: var(--plat);
+      letter-spacing: 1px;
+    }
+
+    /* ═══ REGISTER ═══ */
+    #register {
+      background: var(--bg);
+    }
+
+    .reg-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .ri-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--ice);
+      margin-bottom: 14px;
+    }
+
+    .ri-p {
+      font-size: 0.93rem;
+      color: var(--muted);
+      line-height: 1.85;
+      margin-bottom: 26px;
+    }
+
+    .fee-tbl {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .fee-tbl th {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 3px;
+      color: var(--muted);
+      text-align: left;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      text-transform: uppercase;
+    }
+
+    .fee-tbl td {
+      padding: 11px 0;
+      font-size: 0.93rem;
+      color: var(--plat);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .fa {
+      color: var(--amber2);
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+    }
+
+    .upi-panel {
+      background: var(--bg3);
+      border: 1px solid var(--border2);
+      padding: 22px 26px;
+      margin-top: 26px;
+    }
+
+    .upi-panel h4 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 4px;
+      color: var(--amber2);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .upi-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.97rem;
+      color: #6ee7b7;
+      background: rgba(110, 231, 183, 0.04);
+      border: 1px solid rgba(110, 231, 183, 0.2);
+      padding: 10px 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .upi-chip:hover {
+      background: rgba(110, 231, 183, 0.09);
+    }
+
+    .upi-copied {
+      display: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 2px;
+      color: #6ee7b7;
+      margin-top: 8px;
+    }
+
+    .upi-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 11px;
+      line-height: 1.65;
+    }
+
+    .form-box {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+    }
+
+    .form-hdr {
+      padding: 26px 30px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .form-hdr h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--ice);
+    }
+
+    .form-hdr p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .form-bdy {
+      padding: 26px 30px;
+    }
+
+    .fg {
+      margin-bottom: 18px;
+    }
+
+    .fg label {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 3px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .fg input,
+    .fg select,
+    .fg textarea {
+      width: 100%;
+      background: var(--bg4);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--ice);
+      padding: 12px 14px;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.93rem;
+      outline: none;
+      transition: border-color 0.2s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .fg textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .fg input:focus,
+    .fg select:focus,
+    .fg textarea:focus {
+      border-color: var(--teal);
+    }
+
+    .fg select option {
+      background: var(--bg3);
+    }
+
+    .fg-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .upload-zone {
+      width: 100%;
+      background: var(--bg4);
+      border: 1px dashed rgba(0, 212, 170, 0.22);
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s;
+      position: relative;
+    }
+
+    .upload-zone:hover {
+      border-color: var(--teal);
+    }
+
+    .upload-zone input[type=file] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    .upload-txt {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      color: var(--muted);
+    }
+
+    .upload-txt span {
+      color: var(--teal);
+    }
+
+    .file-prev {
+      display: none;
+      margin-top: 10px;
+    }
+
+    .file-prev img {
+      max-width: 100%;
+      max-height: 100px;
+      border: 1px solid var(--border);
+    }
+
+    .sub-btn {
+      width: 100%;
+      padding: 15px;
+      background: var(--teal);
+      color: var(--bg);
+      font-family: 'Syne', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: all 0.22s;
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .sub-btn:hover:not(:disabled) {
+      background: #00f0c8;
+      box-shadow: 0 8px 28px rgba(0, 212, 170, 0.3);
+    }
+
+    .sub-btn:disabled {
+      background: var(--muted);
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .msg {
+      display: none;
+      padding: 13px 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 2px;
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    .msg-ok {
+      background: rgba(110, 231, 183, 0.06);
+      border: 1px solid rgba(110, 231, 183, 0.2);
+      color: #6ee7b7;
+    }
+
+    .msg-err {
+      background: rgba(248, 113, 113, 0.06);
+      border: 1px solid rgba(248, 113, 113, 0.2);
+      color: #f87171;
+    }
+
+    .spin-circle {
+      animation: spin 1s linear infinite;
+      transform-origin: center;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* ═══ GALLERY ═══ */
+    #gallery {
+      background: var(--bg2);
+    }
+
+    .gal-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3px;
+    }
+
+    .gal-item {
+      aspect-ratio: 1;
+      background: var(--bg4);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .gal-item:nth-child(1) {
+      grid-column: span 2;
+      grid-row: span 2;
+      aspect-ratio: auto;
+    }
+
+    .gal-fill {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      transition: transform 0.4s;
+      background: linear-gradient(135deg, var(--bg3), var(--bg4));
+    }
+
+    .gal-item:hover .gal-fill {
+      transform: scale(1.06);
+    }
+
+    .gal-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(3, 8, 15, 0.7);
+      display: flex;
+      align-items: flex-end;
+      padding: 16px;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .gal-item:hover .gal-overlay {
+      opacity: 1;
+    }
+
+    .gal-lbl {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 2px;
+      color: var(--teal);
+      text-transform: uppercase;
+    }
+
+    /* ═══ CONTACT ═══ */
+    #contact {
+      background: var(--bg);
+    }
+
+    .c-cols {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      margin-bottom: 1px;
+    }
+
+    .c-card {
+      background: var(--bg);
+      padding: 30px 26px;
+    }
+
+    .c-ico {
+      font-size: 1.4rem;
+      margin-bottom: 14px;
+    }
+
+    .c-lbl {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 4px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 9px;
+    }
+
+    .c-val {
+      font-size: 0.97rem;
+      font-weight: 700;
+      color: var(--ice);
+      margin-bottom: 6px;
+    }
+
+    .c-sub {
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .c-sub a {
+      color: var(--teal);
+      text-decoration: none;
+    }
+
+    .c-sub a:hover {
+      text-decoration: underline;
+    }
+
+    .map-wrap {
+      border: 1px solid var(--border);
+      margin-top: 2px;
+    }
+
+    .map-inner {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+    }
+
+    .map-info {
+      padding: 38px 34px;
+      background: var(--bg3);
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      justify-content: center;
+    }
+
+    .map-place {
+      font-family: 'Cinzel', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--ice);
+    }
+
+    .map-addr {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.85;
+    }
+
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border: 1px solid var(--teal);
+      color: var(--teal);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 3px;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: all 0.2s;
+      width: fit-content;
+    }
+
+    .map-btn:hover {
+      background: var(--teal);
+      color: var(--bg);
+    }
+
+    .map-svg {
+      background: var(--bg4);
+      min-height: 250px;
+      overflow: hidden;
+    }
+
+    .map-svg iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 250px;
+      border: none;
+      filter: grayscale(80%) invert(90%) hue-rotate(165deg);
+    }
+
+    /* ═══ FAQ ═══ */
+    #faq {
+      background: var(--bg2);
+    }
+
+    .faq-list {
+      max-width: 820px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-q {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 0;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ice);
+      gap: 16px;
+    }
+
+    .faq-q:hover {
+      color: var(--teal);
+    }
+
+    .faq-icon {
+      font-size: 1.2rem;
+      color: var(--teal);
+      flex-shrink: 0;
+      transition: transform 0.3s;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-a {
+      display: none;
+      padding: 0 0 20px;
+      font-size: 0.93rem;
+      color: var(--muted);
+      line-height: 1.9;
+    }
+
+    .faq-item.open .faq-a {
+      display: block;
+    }
+
+    /* ═══ FOOTER ═══ */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 38px 52px;
+    }
+
+    .ft-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .ft-brand {
+      font-family: 'Cinzel', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ice);
+    }
+
+    .ft-brand span {
+      color: var(--teal);
+    }
+
+    .ft-mid {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.75;
+    }
+
+    .ft-right {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      color: var(--muted);
+      text-align: right;
+      letter-spacing: 1px;
+      line-height: 1.9;
+    }
+
+    .ft-links {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .ft-links a {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 2px;
+      color: var(--muted);
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .ft-links a:hover {
+      color: var(--teal);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(26px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ═══ RESPONSIVE ═══ */
+    @media(max-width:920px) {
+      nav {
+        padding: 0 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .ham {
+        display: flex;
+      }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        padding: 0 24px;
+        gap: 36px;
+      }
+
+      .hero-right {
+        order: -1;
+      }
+
+      .stat-tower {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+
+      .s-blk {
+        flex: 1;
+        min-width: 140px;
+        border-bottom: none;
+        border-right: 1px solid var(--border);
+      }
+
+      .ab-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .reg-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .map-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .c-cols {
+        grid-template-columns: 1fr;
+      }
+
+      .gal-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gal-item:nth-child(1) {
+        grid-column: span 1;
+        grid-row: span 1;
+      }
+
+      .si {
+        padding: 60px 24px;
+      }
+
+      footer {
+        padding: 30px 24px;
+      }
+
+      .cd-strip {
+        padding: 20px 24px;
+      }
+
+      .cd-lbl {
+        display: none;
+      }
+
+      .ft-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .ft-right {
+        text-align: center;
+      }
+    }
+
+    @media(max-width:480px) {
+      .h-btns {
+        flex-direction: column;
+      }
+
+      .btn-fill,
+      .btn-outline {
+        text-align: center;
+      }
+
+      .fg-row {
+        grid-template-columns: 1fr;
+      }
+
+      .stat-tower {
+        flex-direction: column;
+      }
+
+      .s-blk {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s, transform 0.6s;
+    }
+
+    .reveal.vis {
+      opacity: 1;
+      transform: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo" style="display: flex; align-items: center; gap: 10px;">
+      <img src="logo.png" alt="EEENIX'26"
+        style="height: 32px; width: auto; object-fit: contain; border-radius: 4px;" onerror="this.style.display='none'">
+      <div><span>EEE</span>NIX'26</div>
+    </div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#speakers">Speakers</a>
+      <a href="#events">Events</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSejYEY-jApCZB2N2vm0z1TFM98wasu0IAExfhQML76TiJXzYg/viewform?usp=sharing&ouid=107071978600262132439" class="nav-reg">Register Now</a>
+    <div class="ham" id="ham" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+  <div class="mob-menu" id="mobMenu">
+    <a href="#about" onclick="closeMob()">About</a>
+    <a href="#schedule" onclick="closeMob()">Schedule</a>
+    <a href="#speakers" onclick="closeMob()">Speakers</a>
+    <a href="#events" onclick="closeMob()">Events</a>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSejYEY-jApCZB2N2vm0z1TFM98wasu0IAExfhQML76TiJXzYg/viewform?usp=sharing&ouid=107071978600262132439" onclick="closeMob()">Register</a>
+    <a href="#contact" onclick="closeMob()">Contact</a>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="h-grid"></div>
+    <div class="diag"></div>
+
+    <!-- Phoenix SVG -->
+    <svg class="phoenix-bg" viewBox="0 0 500 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="M250 580 C200 480 80 420 60 300 C40 180 130 100 250 50 C370 100 460 180 440 300 C420 420 300 480 250 580Z"
+        fill="none" stroke="#00d4aa" stroke-width="1.5" />
+      <path
+        d="M250 50 C250 150 180 220 160 300 C140 380 200 450 250 580 C300 450 360 380 340 300 C320 220 250 150 250 50Z"
+        fill="none" stroke="#e8a030" stroke-width="1" />
+      <path d="M120 200 C170 240 200 280 250 300 C300 280 330 240 380 200" fill="none" stroke="#00d4aa"
+        stroke-width="1" />
+      <path d="M100 280 C160 290 200 300 250 320 C300 300 340 290 400 280" fill="none" stroke="#00d4aa"
+        stroke-width="0.7" />
+      <circle cx="250" cy="300" r="20" fill="none" stroke="#e8a030" stroke-width="1.5" />
+      <path d="M250 280 L240 300 L250 295 L260 300Z" fill="#e8a030" opacity="0.6" />
+      <!-- Flame wisps -->
+      <path d="M200 420 Q190 380 210 360 Q200 390 215 400Z" fill="#ff5a1a" opacity="0.3" />
+      <path d="M300 420 Q310 380 290 360 Q300 390 285 400Z" fill="#ff5a1a" opacity="0.3" />
+      <path d="M250 460 Q235 430 245 410 Q250 430 260 410 Q265 430 250 460Z" fill="#e8a030" opacity="0.4" />
+      <!-- Wings suggestion -->
+      <path d="M250 280 Q180 250 100 300 Q160 260 200 280Z" fill="none" stroke="#00d4aa" stroke-width="0.8" />
+      <path d="M250 280 Q320 250 400 300 Q340 260 300 280Z" fill="none" stroke="#00d4aa" stroke-width="0.8" />
+    </svg>
+
+    <div class="hero-main">
+      <div class="hero-inner">
+        <div class="hero-left">
+          <div class="h-eyebrow">
+            <div class="h-eyebrow-bar"></div>
+            <div class="h-eyebrow-txt">GOVERNMENT COLLEGE OF ENGINEERING - SRIRANGAM</div>
+          </div>
+
+
+          <div class="title-wrap">
+            <span class="h-main-title"><span class="e-glow">E</span>EEN<span class="e-glow">I</span>X'26</span>
+          </div>
+          <div class="h-subtitle">Rise of the Electrical Phoenix</div>
+          <div class="h-tagline">"Where Knowledge Ignites & Innovation Ascends"</div>
+          <div class="h-divider"></div>
+          <div class="h-meta">
+            <div>
+              <div class="m-lbl">Date</div>
+              <div class="m-val"> 09 April 2026</div>
+            </div>
+            <div>
+              <div class="m-lbl">Venue</div>
+              <div class="m-val">GCE Srirangam</div>
+            </div>
+            <div>
+              <div class="m-lbl">Mode</div>
+              <div class="m-val">In-Person</div>
+            </div>
+          </div>
+          <div class="h-btns">
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSejYEY-jApCZB2N2vm0z1TFM98wasu0IAExfhQML76TiJXzYg/viewform?usp=sharing&ouid=107071978600262132439" class="btn-fill">Register Now</a>
+            <a href="#events" class="btn-outline">View Events</a>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="stat-tower">
+            <div class="s-blk">
+              <span class="s-n">8+</span>
+              <div class="s-l">Events</div>
+            </div>
+            <div class="s-blk">
+              <span class="s-n">200+</span>
+              <div class="s-l">Participants</div>
+            </div>
+            <div class="s-blk">
+              <span class="s-n">₹15K</span>
+              <div class="s-l">Prize Pool</div>
+            </div>
+            <div class="s-blk">
+              <span class="s-n">2+</span>
+              <div class="s-l">Expert Speakers</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COUNTDOWN -->
+    <div class="cd-strip">
+      <div class="cd-lbl">Event Countdown</div>
+      <div class="cd-u"><span class="cd-n" id="cd-d">00</span><span class="cd-l2">Days</span></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-u"><span class="cd-n" id="cd-h">00</span><span class="cd-l2">Hours</span></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-u"><span class="cd-n" id="cd-m">00</span><span class="cd-l2">Mins</span></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-u"><span class="cd-n" id="cd-s">00</span><span class="cd-l2">Secs</span></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="si">
+      <div class="s-lbl">About the Symposium</div>
+      <div class="s-ttl">Rise of the<br>Electrical Phoenix</div>
+      <div class="ab-grid">
+        <div class="ab-body reveal">
+          <p>
+            <em>EEENIX ' 26</em> is the annual national-level technical symposium organized by the Department of
+            Electrical and Electronics Engineering at Government College of Engineering, Srirangam. In its third
+            edition, the event brings together the brightest minds from engineering colleges across Tamil Nadu and
+            beyond.
+          </p>
+          <p>
+            The symposium serves as a vibrant platform for students to showcase their technical acumen, creative
+            thinking, and innovative problem-solving skills through a diverse array of competitions — from paper
+            presentations and circuit debugging to project expos and non-technical fun events.
+          </p>
+          <p>
+            Guided by the theme <em>"Rise of the Electrical Phoenix"</em>, EEENIX symbolizes the relentless spirit of
+            engineers who rise from challenges stronger, smarter, and more innovative than ever before.
+          </p>
+          <div class="pill-row">
+            <div class="pill">Power Systems</div>
+            <div class="pill">Embedded Systems</div>
+            <div class="pill">IoT & Smart Tech</div>
+            <div class="pill">Renewable Energy</div>
+            <div class="pill">Control Systems</div>
+            <div class="pill">Signal Processing</div>
+            <div class="pill">VLSI Design</div>
+            <div class="pill">EV Technology</div>
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="ab-card">
+            <h3>Why EEENIX 4.0?</h3>
+            <ul>
+              <li>National-level participation from 50+ colleges</li>
+              <li>Industry expert keynote sessions &amp; workshops</li>
+              <li>₹15,000+ total prize pool across all events</li>
+              <li>Certificates for all participants</li>
+              <li>Best project expo wins incubation support</li>
+              <li>Networking with professionals &amp; alumni</li>
+              <li>Live demonstrations &amp; tech exhibitions</li>
+              <li>Exciting non-technical &amp; fun events</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCHEDULE -->
+  <section id="schedule">
+    <div class="si">
+      <div class="s-lbl">Programme Schedule</div>
+      <div class="s-ttl">Day At A Glance<br>— 09 April 2026</div>
+      <div class="timeline">
+
+        <div class="tl-item">
+          <div class="tl-time">08:30 AM</div>
+          <div class="tl-line">
+            <div class="tl-dot"></div>
+          </div>
+          <div class="tl-body">
+            <div class="tl-ev">Registration & Accreditation</div>
+            <div class="tl-sub">On-spot registration opens. Collect your kits, ID badges and event schedule.</div>
+            <span class="tl-tag t-gen">General</span>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-time">09:30 AM</div>
+          <div class="tl-line">
+            <div class="tl-dot"></div>
+          </div>
+          <div class="tl-body">
+            <div class="tl-ev">Inaugural Ceremony</div>
+            <div class="tl-sub">Lamp lighting, welcome address by the Principal and HoD, Chief Guest felicitation.</div>
+            <span class="tl-tag t-key">Keynote</span>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-time">10:30 AM</div>
+          <div class="tl-line">
+            <div class="tl-dot"></div>
+          </div>
+          <div class="tl-body">
+            <div class="tl-ev">Technical Events</div>
+            <div class="tl-sub">Paper Presentation, Circuit Debugging, Project Expo , Quiz begin
+              simultaneously.</div>
+            <span class="tl-tag t-tech">Technical</span>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">11:30 PM</div>
+          <div class="tl-line">
+            <div class="tl-dot"></div>
+          </div>
+          <div class="tl-body">
+            <div class="tl-ev">Non-Technical & Fun Events</div>
+            <div class="tl-sub">Connectionz ,Rythm and Reels , Watch and Sound , Scribble.</div>
+            <span class="tl-tag t-fun">Fun</span>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-time">02:00 PM</div>
+          <div class="tl-line">
+            <div class="tl-dot"></div>
+          </div>
+          <div class="tl-body">
+            <div class="tl-ev">Lunch Break</div>
+            <div class="tl-sub">Lunch served in the college canteen. Industry stall exhibitions open for viewing.</div>
+            <span class="tl-tag t-gen">Break</span>
+          </div>
+        </div>        
+
+        <div class="tl-item">
+          <div class="tl-time">03:30 PM</div>
+          <div class="tl-line">
+            <div class="tl-dot"></div>
+          </div>
+          <div class="tl-body">
+            <div class="tl-ev">Cultural Programme</div>
+            <div class="tl-sub">Performances by EEE students — music, dance, and skit showcasing talent beyond
+              engineering.</div>
+            <span class="tl-tag t-non">Cultural</span>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-time">04:30 PM</div>
+          <div class="tl-line">
+            <div class="tl-dot"></div>
+          </div>
+          <div class="tl-body">
+            <div class="tl-ev">Valedictory & Prize Distribution</div>
+            <div class="tl-sub">Winners announced, certificates distributed, and the closing address by the faculty
+              coordinator.</div>
+            <span class="tl-tag t-key">Closing</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SPEAKERS -->
+  <section id="speakers">
+    <div class="si">
+      <div class="s-lbl">Distinguished Speakers</div>
+      <div class="s-ttl">Minds That Inspire<br>Innovation</div>
+      <div class="spk-grid">
+
+        <div class="spk-card reveal">
+          <div class="spk-av">⚡</div>
+          <div class="spk-name">Dr.v. Gopalakrishnan </div>
+          <div class="spk-role">Principal And Head of the Department </div>
+          <div class="spk-topic">"The Future of Electric Vehicles and India's Power Infrastructure — Challenges &
+            Opportunities"</div>
+          <span class="isro-tag">Power Sysytem Expert</span>
+        </div>
+
+        <div class="spk-card reveal">
+          <div class="spk-av">🔬</div>
+          <div class="spk-name">Dr.D. Murali </div>
+          <div class="spk-role">Proffessor (CAS) </div>
+          <div class="spk-topic">"Renewable Energy Integration and Power Quality Improvement Using Advanced Control
+            Techniques"
+          </div>
+          <span class="isro-tag">Electrical Machinces</span>
+        </div>
+
+        <div class="spk-card reveal">
+          <div class="spk-av">🛸</div>
+          <div class="spk-name">Prof. k. MAnikandan </div>
+          <div class="spk-role">ASSITANT PROFESSER</div>
+          <div class="spk-topic">"The study and application of controlling and converting electrical power using
+            electronic devices."</div>
+          <span class="isro-tag">Power ELectronics</span>
+        </div>
+
+        <div class="spk-card reveal">
+          <div class="spk-av">🧠</div>
+          <div class="spk-name">Dr.M.Bhavani</div>
+          <div class="spk-role">ASSITANT PROFESSER</div>
+          <div class="spk-topic">"Embedded Systems in Next-Gen Automotive Electronics and EV Battery Management"</div>
+          <span class="isro-tag">Electronics Expert</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENTS -->
+  <section id="events">
+    <div class="si">
+      <div class="s-lbl">Events</div>
+      <div class="s-ttl">Compete. Create.Conquer.</div>
+
+      <div class="ev-section-title">Technical Events</div>
+      <div class="ev-grid">
+
+        <div class="ev-card reveal">
+          <div class="ev-num">01</div>
+          <div class="ev-cat tech">Technical</div>
+          <div class="ev-name">Paper Presentation</div>
+          <div class="ev-desc">No On-Spot Registration</div>
+          <div class="ev-desc">Present your research on EEE topics before a panel of experts. Individual or less than team of 5.
+          </div>
+          <div class="ev-meta">
+            <span>👥 1–5 members</span>
+            <span>🏆1st- ₹1,000</span>
+            <span>📋 Abstract required</span>
+          </div>
+        </div>
+        <div class="ev-card reveal">
+          <div class="ev-num">02</div>
+          <div class="ev-cat tech">Technical</div>
+          <div class="ev-name">Project Expo</div>
+          <div class="ev-desc">No On-Spot Registration</div>
+          <div class="ev-desc">Showcase your working project or prototype. Best innovation wins incubation support.
+          </div>
+          <div class="ev-meta">
+            <span>👥 2–5 members</span>
+            <span>🏆1st- ₹1,000</span>
+            <span>🔧 Working model</span>
+          </div>
+        </div>
+
+
+        <div class="ev-card reveal">
+          <div class="ev-num">03</div>
+          <div class="ev-cat tech">Technical</div>
+          <div class="ev-name">Circuit Debugging</div>
+          <div class="ev-desc">Debeg the Given Circuit by using any Simulaton Software(LAPTOP NEEDED). Solo event.</div>
+          <div class="ev-meta">
+            <span>👤 Solo</span>
+            <span>🏆1st - ₹1,000</span>
+            <span>⏱ Timed rounds</span>
+          </div>
+        </div>
+
+
+        <div class="ev-card reveal">
+          <div class="ev-num">04</div>
+          <div class="ev-cat tech">Technical</div>
+          <div class="ev-name">Technical Quiz</div>
+          <div class="ev-desc">Battle through prelims and finals in this fast-paced EEE knowledge showdown.</div>
+          <div class="ev-meta">
+            <span>👤 1 members</span>
+            <span>🏆 ₹1,000</span>
+            <span>📚 EEE + Aptitude</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ev-section-title">Non-Technical Events</div>
+      <div class="ev-grid">
+
+        <div class="ev-card reveal">
+          <div class="ev-num">01</div>
+          <div class="ev-cat non">Non-Technical</div>
+          <div class="ev-name">Connectionz</div>
+          <div class="ev-desc">Find the hidden connection between Image before your opponents. Wit and lateral thinking rules.</div>
+          <div class="ev-meta">
+            <span>👥 Max 5 members</span>
+            <span>🏆1st - ₹600</span>
+          </div>
+        </div>
+
+        <div class="ev-card reveal">
+          <div class="ev-num">02</div>
+          <div class="ev-cat non">Non-Technical</div>
+          <div class="ev-name">Rythm and Reels</div>
+          <div class="ev-desc">A fusion of music and cinema that brings stories to life through rhythm and visual storytelling.</div>
+          <div class="ev-meta">
+            <span> Max 5 members</span>
+            <span>🏆 ₹600</span>
+          </div>
+        </div>
+
+        <div class="ev-card reveal">
+          <div class="ev-num">03</div>
+          <div class="ev-cat non">Non-Technical</div>
+          <div class="ev-name">Watch and Sound</div>
+          <div class="ev-desc">Test your eyes and ears! Watch & Sound challenges your observation and listening skills in a fun and engaging way
+          </div>
+          <div class="ev-meta">
+            <span>👥 Max 5 members</span>
+            <span>🏆1st - ₹600</span>
+          </div>
+        </div>
+
+        <div class="ev-card reveal">
+          <div class="ev-num">04</div>
+          <div class="ev-cat fun">Non Technical </div>
+          <div class="ev-name">Scribble </div>
+          <div class="ev-desc">Unleash your creativity! Scribble challenges you to express ideas, stories, or concepts through drawing and imagination.</div>
+          <div class="ev-meta">
+            <span>👥 Max 5 members</span>
+            <span>🏆1st - ₹600</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="si">
+      <div class="s-lbl">FAQ</div>
+      <div class="s-ttl">Frequently Asked<br>Questions</div>
+      <div class="faq-list">
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">Who can participate in EEENIX 3.0? <span
+              class="faq-icon">+</span></div>
+          <div class="faq-a">Any student currently enrolled in an undergraduate or postgraduate engineering programme
+            can participate. Students from all departments are welcome for non-technical events. Technical events are
+            open to all engineering branches.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">Is prior registration mandatory or can I register on the spot?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-a">Prior registration is highly recommended to guarantee your slot, as seats are limited for
+            many events. On-spot registration will be available subject to availability at a slightly higher fee of ₹200
+            per event.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">Will accommodation be provided for outstation participants? <span
+              class="faq-icon">+</span></div>
+          <div class="faq-a">Limited accommodation is available on a first-come-first-served basis. Outstation students
+            requiring accommodation should contact us at least one week before the event. Please reach out via the
+            contact details below.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">What documents should I carry on the day of the event? <span
+              class="faq-icon">+</span></div>
+          <div class="faq-a">Please carry your college ID card, a copy of your registration confirmation (email or
+            WhatsApp), and the original payment receipt/screenshot. Paper Presentation participants must also bring
+            printed abstracts and USB drives with presentations.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">Will certificates be provided to all participants? <span
+              class="faq-icon">+</span></div>
+          <div class="faq-a">Yes! All registered participants who attend the event will receive a participation
+            certificate. Winners will additionally receive merit certificates along with their prizes at the valedictory
+            ceremony.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">What is the refund policy if I am unable to attend? <span
+              class="faq-icon">+</span></div>
+          <div class="faq-a">Registration fees are non-refundable. However, you may transfer your registration to
+            another student from the same college by notifying us at least 3 days before the event with the replacement
+            participant's details.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">Are there food arrangements at the venue? <span
+              class="faq-icon">+</span></div>
+          <div class="faq-a">Yes, lunch will be arranged for all registered participants. Tea/coffee and snacks will be
+            available throughout the day. The college canteen will also be operational. Lunch is included in the
+            registration fee.</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="si">
+      <div class="s-lbl">Contact Us</div>
+      <div class="s-ttl">Reach Out<br>To The Team</div>
+      <div class="c-cols">
+        <div class="c-card">
+          <div class="c-ico">📍</div>
+          <div class="c-lbl">Venue</div>
+          <div class="c-val">GCE Srirangam</div>
+          <div class="c-sub">Government College of Engineering,<br>Srirangam, Tiruchirappalli — 620 012<br>Tamil Nadu,
+            India</div>
+          <div class="c-sub">Near: IIIT - Trichy</div>
+          <div class="c-sub">~13 km from Trichy Junction</div>
+          <div class="c-sub">Bus Timing From Panjapur Bus Stand </div>
+          <div class="c-sub">7:30AM , 7:50AM  , 8:15AM , 8:20AM , 9:00AM</div>
+          <div class="c-sub">Bus Timing From Central Bus Stand</div>
+          <div class="c-sub">7:00AM , 7:30AM , 8:00AM  </div>
+        </div>
+        <div class="c-card">
+          <div class="c-ico">📞</div>
+          <div class="c-lbl">Contact Coordinators</div>
+          <div class="c-val">Faculty Coordinator</div>
+          <div class="c-sub">
+            Prof. K. Manikandan EEE Dept.<br>
+            <a href="tel:+917373415722">+91 7373415722</a><br><br>
+            <strong style="color:var(--plat);">Student Coordinators</strong><br>
+            <a href="tel:+918870056307">Surya Prakash - 8870056307</a><br>
+            <a href="tel:+919488572330">Abinaya  - 9488572330</a><br>
+            <a href="tel:+918754758288">Balaguru - 8754758288</a><br>
+          </div>
+        </div>
+        <div class="c-card">
+          <div class="c-lbl">Email & Social</div>
+          <div class="c-val">eeenix26@gmail.com</div>
+          <div class="c-sub">
+            <a href="mailto:eeenix26@gmail.com">Drop us an email</a><br><br>
+          </div>
+          <div class="c-lbl">Instagram </div>
+          <div class="c-val">eeenix'26</div>
+          <div class="c-sub">
+            <a href="https://www.instagram.com/eeenix_4.0/?hl=en">Get In Touch </a><br>
+          </div>
+        </div>
+      </div>
+      <div class="map-wrap">
+        <div class="map-inner">
+          <div class="map-info">
+            <div class="map-place">GCE Srirangam</div>
+            <div class="map-addr">
+              Government College of Engineering<br>
+              Srirangam, Tiruchirappalli<br>
+              Tamil Nadu — 620 012<br><br>
+              Near: Srirangam Bus Stand<br>
+              ~8 km from Trichy Junction
+            </div>
+            <a href="https://maps.google.com/?q=Government+College+of+Engineering+Srirangam" target="_blank"
+              class="map-btn">
+              ↗ Open in Google Maps
+            </a>
+          </div>
+          <div class="map-svg">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3918.0!2d78.69!3d10.87!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3baaf500aaaaaaaa%3A0xbbbbbbbbbbbbbbbb!2sGovernment+College+of+Engineering+Srirangam!5e0!3m2!1sen!2sin!4v1610000000000!5m2!1sen!2sin"
+              allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="ft-inner">
+      <div class="ft-brand"><span>EEE</span>NIX'26</div>
+      <div class="ft-mid">
+        Organized by the <strong style="color:var(--plat);">Department of Electrical & Electronics
+          Engineering</strong><br>
+        Government College of Engineering, Srirangam · 09 April 2026
+        <div class="ft-links">
+          <a href="#about">About</a>
+          <a href="#schedule">Schedule</a>
+          <a href="#events">Events</a>
+          <a href="#speakers">Speakers</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+      <div class="ft-right">
+        © 2026 EEENIX ' 26<br>
+        All rights reserved<br>
+        GCE Srirangam EEE
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ── SECTION ── */
+    function toggleMenu() { document.getElementById('mobMenu').classList.toggle('open'); }
+    function closeMob() { document.getElementById('mobMenu').classList.remove('open'); }
+
+    /* ── SECTION ── */
+    const eventDate = new Date('2026-04-09T00:00:00');
+    function updateCountdown() {
+      const now = new Date();
+      const diff = eventDate - now;
+      if (diff <= 0) {
+        document.querySelector('.cd-strip').innerHTML = '<div style="font-family: Cinzel, serif; font-size: 2rem; color: var(--teal); font-weight: 700; text-align: center; width: 100%;">The Symposium Has Started!</div>';
+        return;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('cd-d').textContent = String(d).padStart(2, '0');
+      document.getElementById('cd-h').textContent = String(h).padStart(2, '0');
+      document.getElementById('cd-m').textContent = String(m).padStart(2, '0');
+      document.getElementById('cd-s').textContent = String(s).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* ── SECTION ── */
+    const revealEls = [...document.querySelectorAll('.reveal,.tl-item')];
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); } });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => io.observe(el));
+
+    /* ── SECTION ── */
+    function toggleFaq(el) {
+      const item = el.parentElement;
+      item.classList.toggle('open');
+    }
+
+    /* ── SECTION ── */
+    const tlItems = document.querySelectorAll('.tl-item');
+    tlItems.forEach((el, i) => { el.style.transitionDelay = i * 0.07 + 's'; });
+  </script>
+
+
+  
+</body>
+
+</html>
